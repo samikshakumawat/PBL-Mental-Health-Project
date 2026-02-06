@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Supporter</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://source.unsplash.com/1600x900/?ocean,nature') no-repeat center center fixed;
+            background-size: cover;
+            color: #0b0303;
+        }
+
+        header {
+            background: rgba(224, 225, 228, 0.703);
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.6em;
+            margin: 0;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(243, 240, 240, 0.9);
+            border-radius: 0px;
+            box-shadow: 0 5px 8px rgba(8, 8, 8, 0.2);
+            backdrop-filter: blur(20px);
+        }
+
+        .section {
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #8fc6cd;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            background-color: rgba(131, 129, 129, 0.6);
+            color: rgb(241, 228, 228);
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        button {
+            background-color: #168a7e;
+            color: white;
+            padding: 5px px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #64a39c;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .progress-bar {
+            height: 20px;
+            width: 0;
+            background-color: #50b653;
+            transition: width 0.5s ease;
+        }
+
+        #breathCircle {
+            height: 150px;
+            width: 150px;
+            margin: 50px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1ddbb3 30%, #168a7e 70%);
+            transition: transform 2s ease, box-shadow 2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mental Health Adviser</h1>
+        <p>Your well-being matters!!!!</p>
+    </header>
+
+    <div class="container">
+
+        <section class="section">
+            <h2>How Are You Feeling Today?</h2>
+            <label for="mood">Rate your mood today (1-10):</label><br>
+            <input type="range" id="mood" name="mood" min="1" max="10" value="5" oninput="updateMoodValue(this.value)">
+            <span id="moodValue">5</span>
+        </section>
+
+        <section class="section">
+            <h2>Today's Affirmation:</h2>
+            <p id="affirmation">"You are stronger than you think."</p>
+        </section>
+
+        <section class="section">
+            <h2>Inspirational Sanskrit Shloka</h2>
+            <label for="shlokaSelect">Choose a Shloka:</label>
+            <select id="shlokaSelect" onchange="displayShloka()">
+                <option value="0">Select one</option>
+                <option value="1">Shloka 1</option>
+                <option value="2">Shloka 2</option>
+                <option value="3">Shloka 3</option>
+                <option value="4">Shloka 4</option>
+                <option value="5">Shloka 5</option>
+                <option value="6">Shloka 6</option>
+                <option value="7">Shloka 7</option>
+                <option value="8">Shloka 8</option>
+                <option value="9">Shloka 9</option>
+                <option value="10">Shloka 10</option>
+            </select>
+            <div id="shlokaDisplay" style="margin-top: 15px;"></div>
+        </section>
+
+        <section class="section" id="breathingExercise">
+            <h2>🧘‍♀️ Breathing Exercise</h2>
+            <label for="breathType">Choose a technique:</label>
+            <select id="breathType" onchange="startBreathingExercise()">
+                <option value="none">-- Select a technique --</option>
+                <option value="box">Box Breathing (4-4-4-4)</option>
+                <option value="fourSevenEight">4-7-8 Breathing</option>
+                <option value="equal">Equal Breathing (5-5)</option>
+            </select>
+            <div id="breathCircle"></div>
+            <div id="breathDisplay" style="text-align: center;"></div>
+        </section>
+
+        <section class="section">
+            <h2>🎵 Relaxing Music Player</h2>
+            <p>Select a track and press play:</p>
+        
+            <!-- Hidden audio player controlled by JavaScript -->
+            <audio id="audioPlayer" controls>
+                Your browser does not support the audio element.
+            </audio>
+            
+            
+        
+            <br><br>
+            <button onclick="playMusic('musics/krishna.mp3')">Play Flute 🎵</button>
+<button onclick="playMusic('musics/relax.mp3')">Play Relax 🌿</button>
+<button onclick="playMusic('musics/relaxing.mp3')">Play Relaxing 🌊</button>
+
+        </section>
+        
+        <section class="section" id="wellnessSection">
+            <h2>Wellness Checklist</h2>
+            <label><input type="checkbox" class="task" id="water"> Drank enough water 💧</label><br>
+            <label><input type="checkbox" class="task" id="freshAir"> Got fresh air 🌿</label><br>
+            <label><input type="checkbox" class="task" id="connect"> Connected with someone 🤝</label><br>
+            <label><input type="checkbox" class="task" id="mindfulness"> Practiced mindfulness 🧘‍♂️</label>
+        </section>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p id="completionMessage" style="text-align: center; color: #a10f09; font-weight: bold;"></p>
+
+    </div>
+
+    <footer>
+        <button onclick="logout()">Logout</button>
+    </footer>
+
+    <script>
+        // Mood & Affirmation
+        function updateMoodValue(value) {
+            document.getElementById('moodValue').textContent = value;
+            const affirmations = [
+                "You are stronger than you think.",
+                "Every day is a fresh start.",
+                "You deserve peace and happiness.",
+                "Keep going, you're doing great!",
+                "Believe in yourself!",
+                "Stay strong"
+            ];
+            const index = Math.min(Math.floor(value / 2), affirmations.length - 1);
+            document.getElementById('affirmation').textContent = affirmations[index];
+        }
+
+        // Shloka Section
+        const shlokas = {
+            1: { text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।", meaning: "You have the right to perform your duties, but not to the results." },
+            2: { text: "विद्या ददाति विनयं विनयाद् याति पात्रताम् ।", meaning: "Knowledge gives humility, from humility comes worthiness." },
+            3: { text: "सत्यं वद धर्मं चर।", meaning: "Speak the truth; follow the path of righteousness." },
+            4: { text: "अहिंसा परमो धर्मः।", meaning: "Non-violence is the highest duty." },
+            5: { text: "मातृदेवो भव, पितृदेवो भव।", meaning: "Treat your mother and father as God." },
+            6: { text: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।", meaning: "One should uplift oneself and not degrade oneself." },
+            7: { text: "योगः कर्मसु कौशलम्।", meaning: "Yoga is excellence in action." },
+            8: { text: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते।", meaning: "There is nothing as purifying as knowledge." },
+            9: { text: "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।", meaning: "It is better to fail in your own duty than succeed in another's." },
+            10: { text: "समत्वं योग उच्यते।", meaning: "Equanimity is called yoga." }
+        };
+
+        function displayShloka() {
+            const selected = document.getElementById('shlokaSelect').value;
+            const display = document.getElementById('shlokaDisplay');
+            if (shlokas[selected]) {
+                display.innerHTML = `<p style="font-size: 1.2em;"><strong>${shlokas[selected].text}</strong></p><p><em>${shlokas[selected].meaning}</em></p>`;
+            } else {
+                display.innerHTML = '';
+            }
+        }
+
+        // Breathing Exercise
+        let breathTimeout;
+        let currentStep = 0;
+        let isRunning = false;
+
+        function startBreathingExercise() {
+            clearTimeout(breathTimeout);
+            isRunning = true;
+            const type = document.getElementById('breathType').value;
+            const display = document.getElementById('breathDisplay');
+            const circle = document.getElementById('breathCircle');
+
+            if (type === 'none') return;
+
+            const steps = {
+                box: [
+                    { text: 'Inhale', duration: 4000, scale: 1.3, shadow: '0 0 25px #1ddbb3' },
+                    { text: 'Hold', duration: 4000, scale: 1.3, shadow: '0 0 15px #168a7e' },
+                    { text: 'Exhale', duration: 4000, scale: 1.0, shadow: '0 0 10px #0b6e6b' },
+                    { text: 'Hold', duration: 4000, scale: 1.0, shadow: '0 0 5px #064d4d' }
+                ],
+                fourSevenEight: [
+                    { text: 'Inhale', duration: 4000, scale: 1.3, shadow: '0 0 25px #1ddbb3' },
+                    { text: 'Hold', duration: 7000, scale: 1.3, shadow: '0 0 15px #168a7e' },
+                    { text: 'Exhale', duration: 8000, scale: 1.0, shadow: '0 0 10px #0b6e6b' }
+                ],
+                equal: [
+                    { text: 'Inhale', duration: 5000, scale: 1.3, shadow: '0 0 20px #1ddbb3' },
+                    { text: 'Exhale', duration: 5000, scale: 1.0, shadow: '0 0 10px #0b6e6b' }
+                ]
+            };
+
+            const cycle = steps[type];
+            currentStep = 0;
+
+            function doBreathStep() {
+                if (!isRunning) return;
+                const step = cycle[currentStep];
+                display.textContent = `${step.text}... (${step.duration / 1000}s)`;
+                circle.style.transform = `scale(${step.scale})`;
+                circle.style.boxShadow = step.shadow;
+                currentStep = (currentStep + 1) % cycle.length;
+                breathTimeout = setTimeout(doBreathStep, step.duration);
+            }
+
+            doBreathStep();
+        }
+
+        // ✅ Improved Music Player
+        function playMusic(file) {
+            const player = document.getElementById('audioPlayer');
+            const source = document.getElementById('audioSource');
+            source.src = file;
+            player.load();
+            player.play().catch(error => {
+                alert("Oops! Couldn't play the track. Check if the file exists and format is correct.");
+                console.error("Audio Playback Error:", error);
+            });
+        }
+        function playMusic(file) {
+            const player = document.getElementById('audioPlayer');
+            player.src = file;
+            player.play().catch(error => {
+                alert("Oops! Couldn't play the track. Check if the file exists and format is correct.");
+                console.error("Audio Playback Error:", error);
+            });
+        }
+        
+        // Progress bar
+        const checkboxes = document.querySelectorAll('.task');
+        const progressBar = document.getElementById('progressBar');
+        const completionMessage = document.getElementById('completionMessage');
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateProgress);
+        });
+
+        function updateProgress() {
+            const checkedCount = Array.from(checkboxes).filter(checkbox => checkbox.checked).length;
+            const progressPercentage = (checkedCount / checkboxes.length) * 100;
+            progressBar.style.width = progressPercentage + '%';
+            completionMessage.textContent = checkedCount === checkboxes.length ? '🎉 Congratulations! All tasks completed! 🎉' : '';
+        }
+
+        // Auth Redirects
+        window.onload = function () {
+            if (!localStorage.getItem('loggedIn')) {
+                window.location.href = 'register.html';
+            } else if (!localStorage.getItem('questionnaireCompleted')) {
+                window.location.href = 'questionnaire.html';
+            }
+        };
+
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+</body>
+</html>

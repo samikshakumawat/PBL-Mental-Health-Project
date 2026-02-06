@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mental Health Supporter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #d9e3e3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        input[type="text"], input[type="password"] {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #168a7e;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #36ecd7;
+        }
+        p {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username" required><br>
+        <input type="password" id="password" placeholder="Password" required><br>
+        <button onclick="login()">Login</button>
+        <p id="error"></p>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+    
+            const user = JSON.parse(localStorage.getItem('user'));
+            console.log('Retrieved user:', user);
+    
+            if (user) {
+                console.log('User exists in localStorage.');
+                if (user.username === username && user.password === password) {
+                    localStorage.setItem('loggedIn', 'true');
+                    console.log('Login successful');
+    
+                    // Debugging: Check if questionnaire flag is set
+                    const questionnaireStatus = localStorage.getItem('questionnaireCompleted');
+                    console.log('Questionnaire completed:', questionnaireStatus);
+    
+                    if (questionnaireStatus === 'true') {
+                        window.location.href = 'questionnaire.html';
+                    } else {
+                        window.location.href = 'questionnaire.html';
+                    }
+                } else {
+                    document.getElementById('error').textContent = 'Invalid username or password.';
+                    console.log('Invalid credentials.');
+                }
+            } else {
+                document.getElementById('error').textContent = 'No user data found. Please register first.';
+                console.log('No user data found.');
+            }
+        }
+    </script>
+    
+
+</body>
+</html>

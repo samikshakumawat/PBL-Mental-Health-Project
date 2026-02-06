@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Questionnaire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 9px 8px rgba(0,0,0,0.1);
+            max-width: 700px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 60px;
+        }
+        .question {
+            margin: 50px 0;
+            display: none;
+        }
+        .question.active {
+            display: block;
+        }
+        button {
+            background-color: #168a7e;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+            transition: transform 0.2s ease, background-color 0.3s;
+        }
+        button:hover {
+            background-color: #64a39c;
+            transform: scale(1.1);
+        }
+        .selected {
+            background-color: #50b653 !important;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome! Let's Get to Know You</h2>
+    <form id="questionnaireForm">
+
+        <!-- Question 1 -->
+        <div class="question active" data-question="1">
+            <label>1. How would you describe your current mood?</label><br>
+            <button type="button" class="mood-option" data-value="Happy">😊 Happy</button>
+            <button type="button" class="mood-option" data-value="Stressed">😟 Stressed</button>
+            <button type="button" class="mood-option" data-value="Relaxed">😌 Relaxed</button>
+            <button type="button" class="mood-option" data-value="Sad">😢 Sad</button>
+            <button type="button" class="mood-option" data-value="Angry">😡 Angry</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question" data-question="2">
+            <label>2. What has been the biggest stressor for you lately?</label><br>
+            <button type="button" class="stress-option" data-value="Work">💼 Work Pressure</button>
+            <button type="button" class="stress-option" data-value="Relationships">💔 Relationships</button>
+            <button type="button" class="stress-option" data-value="Health">⚕️ Health Issues</button>
+            <button type="button" class="stress-option" data-value="Finance">💰 Financial Stress</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question" data-question="3">
+            <label>3. How often do you practice mindfulness or relaxation techniques?</label><br>
+            <button type="button" class="mindfulness-option" data-value="Daily">🧘‍♂️ Daily</button>
+            <button type="button" class="mindfulness-option" data-value="Weekly">📅 Weekly</button>
+            <button type="button" class="mindfulness-option" data-value="Rarely">😌 Rarely</button>
+            <button type="button" class="mindfulness-option" data-value="Never">❌ Never</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question" data-question="4">
+            <label>4. What helps you feel better when you're feeling down?</label><br>
+            <button type="button" class="coping-option" data-value="Friends">👫 Talking to Friends</button>
+            <button type="button" class="coping-option" data-value="Music">🎵 Listening to Music</button>
+            <button type="button" class="coping-option" data-value="Exercise">🏃‍♂️ Exercising</button>
+            <button type="button" class="coping-option" data-value="Nature">🌳 Spending Time in Nature</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question" data-question="5">
+            <label>5. What are your personal goals for your mental health?</label><br>
+            <button type="button" class="goal-option" data-value="SelfCare">🛀 Self-Care</button>
+            <button type="button" class="goal-option" data-value="PositiveThinking">🌟 Positive Thinking</button>
+            <button type="button" class="goal-option" data-value="HealthyHabits">🍎 Healthy Habits</button>
+            <button type="button" class="goal-option" data-value="StressManagement">🧠 Stress Management</button>
+        </div>
+
+        <button type="submit" id="submitBtn" style="display:none;">Submit</button>
+    </form>
+</div>
+
+<script>
+    // Track the current question
+    let currentQuestion = 0;
+    const questions = document.querySelectorAll('.question');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Handle selection
+    function handleSelection(buttonClass) {
+        document.querySelectorAll(`.${buttonClass}`).forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll(`.${buttonClass}`).forEach(btn => btn.classList.remove('selected'));
+                this.classList.add('selected');
+
+                // Move to the next question
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    questions[currentQuestion - 1].classList.remove('active');
+                    questions[currentQuestion].classList.add('active');
+                } else {
+                    // Show submit button after the last question
+                    submitBtn.style.display = 'inline-block';
+                }
+            });
+        });
+    }
+
+    // Enable selection for all button groups
+    handleSelection('mood-option');
+    handleSelection('stress-option');
+    handleSelection('mindfulness-option');
+    handleSelection('coping-option');
+    handleSelection('goal-option');
+
+    // Handle form submission
+    document.getElementById('questionnaireForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        localStorage.setItem('questionnaireCompleted', 'true');
+        window.location.href = 'index.html';
+    });
+</script>
+
+</body>
+</html>
